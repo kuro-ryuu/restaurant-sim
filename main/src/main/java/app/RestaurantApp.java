@@ -11,13 +11,10 @@ public class RestaurantApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         ResultWriter.loadLastId("results.csv");
-        Parent loader = FXMLLoader.load(getClass().getResource("PRJFX.fxml"));
+        Parent loader = FXMLLoader.load(getClass().getResource("/PRJFX.fxml"));
         Scene scene = new Scene(loader);
         stage.setTitle("Lotteria Restaurant Simulation");
         stage.setScene(scene);
         stage.show();
-    }
-    public static void main(String[] args) {
-        app.RestaurantApp.main(args);
     }
 }
