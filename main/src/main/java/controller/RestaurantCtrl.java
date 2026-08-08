@@ -208,10 +208,4 @@ public class RestaurantCtrl {
         }
         return 0;
     }
-
-    public void updateCustomers() {
-        for (Customer c : model.getCustomers()) {
-            c.updatePosition(3);
-        }
-    }
 }

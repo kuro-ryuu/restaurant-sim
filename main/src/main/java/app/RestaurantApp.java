@@ -8,10 +8,6 @@ import javafx.stage.Stage;
 import model.ResultWriter;
 
 public class RestaurantApp extends Application {
-    private static int simDuration = 50;
-    private static int speedMs = 1000;
-    private static int simulationSpeed = 13;
-
     @Override
     public void start(Stage stage) throws Exception {
         ResultWriter.loadLastId("results.csv");
@@ -22,6 +18,6 @@ public class RestaurantApp extends Application {
         stage.show();
     }
     public static void main(String[] args) {
-        launch(args);
+        app.RestaurantApp.main(args);
     }
 }

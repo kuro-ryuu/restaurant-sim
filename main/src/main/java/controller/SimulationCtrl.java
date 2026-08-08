@@ -2,11 +2,14 @@ package controller;
 
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
+import model.Customer;
 import model.ResultWriter;
 import view.RestaurantView;
 
@@ -34,7 +37,17 @@ public class SimulationCtrl {
     @FXML
     private Label avgTimeLabel;
     @FXML
+    private TextField queues;
+    @FXML
+    private TextField simLength;
+    @FXML
+    private TextField cashierSpeed;
+    @FXML 
+    private TextField maximumCusArrivalInterval;
+    @FXML
     private AnchorPane centerPane;
+    @FXML
+    private Canvas canvas;
 
     private RestaurantCtrl simulation;
     private AnimationTimer timer;
@@ -43,15 +56,17 @@ public class SimulationCtrl {
 
     private int simDuration = 50;
     private int speedMs = 1000;
-    private int simulationSpeed = 13;
+    private int simulationSpeed = 1;
     private long lastUpdate = 0;
+
+    private GraphicsContext gc;
 
     @FXML
     public void initialize() {
         simulation = new RestaurantCtrl();
         view = new RestaurantView();
         simulation.initialize(2);
-        simulation.setArrivalRange(2, 7);
+        simulation.setArrivalRange(3, 7);
         updateStats();
     }
 
@@ -60,18 +75,40 @@ public class SimulationCtrl {
         if (running) {
             return;
         }
+
+        try {
+            int queueCount = Integer.parseInt(queues.getText());
+            if (queueCount > 4) {
+                queueCount = 4;
+            }
+            if (queueCount < 1) {
+                queueCount = 1;
+            }
+            simDuration = Integer.parseInt(simLength.getText());
+            simulationSpeed = Integer.parseInt(cashierSpeed.getText());
+            long maxArrival = Long.parseLong(maximumCusArrivalInterval.getText());
+
+            simulation.initialize(queueCount);
+            simulation.setArrivalRange(3, maxArrival);
+        }
+        catch (NumberFormatException e) {
+            simulation.initialize(2);
+            simulation.setArrivalRange(2, 7);
+        }
         running = true;
         lastUpdate = System.nanoTime();
         timer = new AnimationTimer() {
             @Override
             public void handle(long now) {
+                simulationSpeed();
+                view.drawCanvas(simulation.getModel(), gc, canvas.getWidth(), canvas.getHeight());
                 long requiredNanos = speedMs * 1000000;
                 if (now - lastUpdate >= requiredNanos) {
                     if (simulation.getCurrentTime() < simDuration) {
                         long remaining = simDuration - simulation.getCurrentTime();
-                        long step = Math.min(simulationSpeed, remaining);
+                        long step = Math.min(simulationSpeed * (long) simSpeed.getValue(), remaining);
                         simulation.advanceTime(step);
-                        simulation.updateCustomers();
+                        simulationSpeed();
                         refreshDisplay();
                     } else {
                         stopSimulation();
@@ -116,5 +153,12 @@ public class SimulationCtrl {
 
     private void updateStats() {
         refreshDisplay();
+    }
+
+    public void simulationSpeed() {
+        double speed = simSpeed.getValue();
+        for (Customer c : simulation.getModel().getCustomers()) {
+            c.updatePosition(speed);
+        }
     }
 }

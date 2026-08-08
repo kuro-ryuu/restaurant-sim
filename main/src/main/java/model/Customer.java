@@ -54,7 +54,7 @@ public class Customer {
         this.visible = true;
     }
 
-    public void updatePosition(double speed) {
+    public void updatePosition(double multiplier) {
         if (!moving) {
             return;
         }
@@ -67,8 +67,8 @@ public class Customer {
             setPosition(destinationX, destinationY);
         }
         else {
-            double newX = getX() + speed;
-            double newY = getY() + speed;
+            double newX = getX() + speed * multiplier;
+            double newY = getY() + speed * multiplier;
             setPosition(newX, newY);
         }
     }
