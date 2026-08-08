@@ -20,7 +20,7 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="410.0" prefWidth="852.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <left>
-      <Accordion BorderPane.alignment="CENTER">
+      <Accordion prefHeight="218.0" prefWidth="202.0" BorderPane.alignment="CENTER">
         <panes>
           <TitledPane animated="false" text="Controls">
             <content>
@@ -131,7 +131,39 @@
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <VBox prefHeight="334.0" prefWidth="200.0" />
+                        <VBox prefHeight="334.0" prefWidth="200.0">
+                           <children>
+                              <HBox alignment="CENTER_LEFT" prefHeight="36.0" prefWidth="200.0">
+                                 <children>
+                                    <Label text="Running Time:" />
+                                    <Label layoutX="10.0" layoutY="52.0" text="0">
+                                       <HBox.margin>
+                                          <Insets left="10.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="36.0" prefWidth="200.0">
+                                 <children>
+                                    <Label text="Customer served:" />
+                                    <Label layoutX="10.0" layoutY="52.0" text="0">
+                                       <HBox.margin>
+                                          <Insets left="10.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                              <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="46.0" prefHeight="36.0" prefWidth="200.0">
+                                 <children>
+                                    <Label text="Average time:" />
+                                    <Label layoutX="10.0" layoutY="52.0" text="0">
+                                       <HBox.margin>
+                                          <Insets left="10.0" />
+                                       </HBox.margin>
+                                    </Label>
+                                 </children>
+                              </HBox>
+                           </children></VBox>
                      </children>
                   </AnchorPane>
             </content>
@@ -145,6 +177,11 @@
    <center>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
+            <ImageView fitHeight="412.0" fitWidth="643.0" layoutX="7.0" layoutY="-2.0" pickOnBounds="true">
+               <image>
+                  <Image url="floor.jpg" />
+               </image>
+            </ImageView>
             <AnchorPane layoutX="2.0" layoutY="8.0" prefHeight="1.0" prefWidth="1.0">
                <children>
                   <ImageView fitHeight="90.0" fitWidth="155.0" layoutX="32.0" layoutY="42.0" pickOnBounds="true" preserveRatio="true">
@@ -154,7 +191,7 @@
                   </ImageView>
                   <ImageView fitHeight="50.0" fitWidth="50.0" layoutX="70.0" layoutY="20.0" pickOnBounds="true">
                      <image>
-                        <Image url="dog.jpeg" />
+                        <Image url="dog.jpg" />
                      </image>
                   </ImageView>
                   <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="45.0" layoutY="48.0" pickOnBounds="true" preserveRatio="true">
@@ -173,7 +210,7 @@
                   </ImageView>
                   <ImageView fitHeight="50.0" fitWidth="50.0" layoutX="70.0" layoutY="20.0" pickOnBounds="true">
                      <image>
-                        <Image url="dog.jpeg" />
+                        <Image url="dog.jpg" />
                      </image>
                   </ImageView>
                   <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="45.0" layoutY="48.0" pickOnBounds="true" preserveRatio="true">
@@ -183,12 +220,12 @@
                   </ImageView>
                </children>
             </AnchorPane>
-            <ImageView fitHeight="95.0" fitWidth="181.0" layoutY="315.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="95.0" fitWidth="181.0" layoutX="7.0" layoutY="315.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="door.jpg" />
                </image>
             </ImageView>
-            <ImageView fitHeight="56.0" fitWidth="72.0" layoutX="47.0" layoutY="348.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="56.0" fitWidth="72.0" layoutX="54.0" layoutY="348.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="customer.jpg" />
                </image>
@@ -197,47 +234,126 @@
                <children>
                   <ImageView fitHeight="90.0" fitWidth="155.0" layoutX="32.0" layoutY="42.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../Downloads/counter.jpg" />
+                        <Image url="counter.jpg" />
                      </image>
                   </ImageView>
                   <ImageView fitHeight="50.0" fitWidth="50.0" layoutX="70.0" layoutY="20.0" pickOnBounds="true">
                      <image>
-                        <Image url="@../Downloads/images.jpeg" />
+                        <Image url="dog.jpg" />
                      </image>
                   </ImageView>
                   <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="45.0" layoutY="48.0" pickOnBounds="true" preserveRatio="true">
                      <image>
-                        <Image url="@../Downloads/cashreg.jpg" />
+                        <Image url="cashreg.jpg" />
                      </image>
                   </ImageView>
                </children>
             </AnchorPane>
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="90.0" layoutX="170.0" layoutY="320.0" stroke="RED" strokeType="INSIDE" width="247.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ffffff00" height="90.0" layoutX="153.0" layoutY="320.0" stroke="RED" strokeLineCap="ROUND" strokeType="INSIDE" width="247.0" />
             <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8a8b8d" height="410.0" layoutX="578.0" stroke="#6f4444" strokeType="INSIDE" width="72.0" />
-            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="262.0" layoutX="449.0" layoutY="148.0" stroke="BLACK" strokeType="INSIDE" width="63.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="262.0" layoutX="515.0" layoutY="148.0" stroke="BLACK" strokeType="INSIDE" width="63.0" />
             <ImageView fitHeight="79.0" fitWidth="54.0" layoutX="588.0" layoutY="22.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../Downloads/chimki.jpg" />
+                  <Image url="chimki.jpg" />
                </image>
             </ImageView>
             <ImageView fitHeight="79.0" fitWidth="63.0" layoutX="583.0" layoutY="172.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../Downloads/burg.jpg" />
+                  <Image url="burg.jpg" />
                </image>
             </ImageView>
             <ImageView fitHeight="81.0" fitWidth="82.0" layoutX="584.0" layoutY="317.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../Downloads/fries.jpg" />
+                  <Image url="fries.jpg" />
                </image>
             </ImageView>
             <ProgressBar layoutX="584.0" layoutY="296.0" prefHeight="18.0" prefWidth="60.0" progress="0.0" />
             <ProgressBar layoutX="583.0" layoutY="151.0" prefHeight="18.0" prefWidth="60.0" progress="0.0" />
             <ProgressBar layoutX="585.0" layoutY="2.0" prefHeight="18.0" prefWidth="60.0" progress="0.0" />
-            <ImageView fitHeight="26.0" fitWidth="43.0" layoutX="470.0" layoutY="176.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="26.0" fitWidth="43.0" layoutX="537.0" layoutY="173.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../Downloads/fast%20food%20tray.jpg" />
+                  <Image url="tray.jpg" />
                </image>
             </ImageView>
+            <Label alignment="CENTER" layoutX="517.0" layoutY="100.0" prefHeight="49.0" prefWidth="58.0" text="Food here&#10;|&#10;V" textAlignment="CENTER" />
+            <AnchorPane layoutX="362.0" layoutY="8.0" prefHeight="1.0" prefWidth="1.0">
+               <children>
+                  <ImageView fitHeight="90.0" fitWidth="155.0" layoutX="32.0" layoutY="42.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="counter.jpg" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" layoutX="70.0" layoutY="20.0" pickOnBounds="true">
+                     <image>
+                        <Image url="dog.jpg" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="45.0" layoutY="48.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="cashreg.jpg" />
+                     </image>
+                  </ImageView>
+               </children>
+            </AnchorPane>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="218.0" layoutY="358.0" prefHeight="17.0" prefWidth="109.0" text="WAIT ZONE" />
+         </children>
+      </AnchorPane>
+   </center>
+</BorderPane>
+                  <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="45.0" layoutY="48.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="cashreg.jpg" />
+                     </image>
+                  </ImageView>
+               </children>
+            </AnchorPane>
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#ffffff00" height="90.0" layoutX="153.0" layoutY="320.0" stroke="RED" strokeLineCap="ROUND" strokeType="INSIDE" width="247.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#8a8b8d" height="410.0" layoutX="578.0" stroke="#6f4444" strokeType="INSIDE" width="72.0" />
+            <Rectangle arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="262.0" layoutX="515.0" layoutY="148.0" stroke="BLACK" strokeType="INSIDE" width="63.0" />
+            <ImageView fitHeight="79.0" fitWidth="54.0" layoutX="588.0" layoutY="22.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="chimki.jpg" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="79.0" fitWidth="63.0" layoutX="583.0" layoutY="172.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="burg.jpg" />
+               </image>
+            </ImageView>
+            <ImageView fitHeight="81.0" fitWidth="82.0" layoutX="584.0" layoutY="317.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="fries.jpg" />
+               </image>
+            </ImageView>
+            <ProgressBar layoutX="584.0" layoutY="296.0" prefHeight="18.0" prefWidth="60.0" progress="0.0" />
+            <ProgressBar layoutX="583.0" layoutY="151.0" prefHeight="18.0" prefWidth="60.0" progress="0.0" />
+            <ProgressBar layoutX="585.0" layoutY="2.0" prefHeight="18.0" prefWidth="60.0" progress="0.0" />
+            <ImageView fitHeight="26.0" fitWidth="43.0" layoutX="537.0" layoutY="173.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="tray.jpg" />
+               </image>
+            </ImageView>
+            <Label alignment="CENTER" layoutX="517.0" layoutY="100.0" prefHeight="49.0" prefWidth="58.0" text="Food here&#10;|&#10;V" textAlignment="CENTER" />
+            <AnchorPane layoutX="362.0" layoutY="8.0" prefHeight="1.0" prefWidth="1.0">
+               <children>
+                  <ImageView fitHeight="90.0" fitWidth="155.0" layoutX="32.0" layoutY="42.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="counter.jpg" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="50.0" fitWidth="50.0" layoutX="70.0" layoutY="20.0" pickOnBounds="true">
+                     <image>
+                        <Image url="dog.jpg" />
+                     </image>
+                  </ImageView>
+                  <ImageView fitHeight="25.0" fitWidth="25.0" layoutX="45.0" layoutY="48.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="cashreg.jpg" />
+                     </image>
+                  </ImageView>
+               </children>
+            </AnchorPane>
+            <Label alignment="CENTER" contentDisplay="CENTER" layoutX="218.0" layoutY="358.0" prefHeight="17.0" prefWidth="109.0" text="WAIT ZONE" />
          </children>
       </AnchorPane>
    </center>

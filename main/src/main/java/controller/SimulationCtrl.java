@@ -23,22 +23,80 @@ public class SimulationCtrl {
     private Button pauseButton;
     @FXML
     private Slider simSpeed;
-    
+    @FXML
+    private 
 
     private GraphicsContext gc;
     private RestaurantCtrl simulation;
     private AnimationTimer timer;
     private RestaurantView view;
     private boolean running = false;
+
     private int simDuration = 50;
-    
-    public void handle(long now) {
-        
+    private int speedMs = 1000;
+    private int simulationSpeed = 13;
+    private long lastUpdate = 0;
+
+    @FXML
+    public void handleStart() {
+        if (running) {
+            return;
+        }
+        running = true;
+        lastUpdate = System.nanoTime();
+        timer = new AnimationTimer() {
+            @Override
+            public void handle(long now) {
+                long requiredNanos = speedMs * 1000000;
+                if (now - lastUpdate <= requiredNanos) {
+                    if (simulation.getCurrentTime() < simDuration) {
+                        long remaining = simDuration - simulation.getCurrentTime();
+                        long step = Math.min(simulationSpeed, remaining);
+                        simulation.advanceTime(step);
+                        simulation.updateCustomers();
+
+                    }
+                    else {
+                        stopSimulation();
+                        saveData();
+                    }
+                    lastUpdate = now;
+                }
+            }
+        };
+        timer.start();
+    }
+
+    private void saveData() {
+        ResultWriter.saveResults("results.csv", simulation.getModel().getCustomers(), simDuration,
+                simulation.getTotalServed(), simulation.getAvgResponseTime());
+    }
+
+    private void stopSimulation() {
+        if (timer != null) {
+            timer.stop();
+            timer = null;
+        }
+        running = false;
+    }
+
+    @FXML
+    public void handleTerminate() {
+        stopSimulation();
+        saveData();
+    }
+
+    private void updateStats() {
+        statsLabel.setText(view.render(simulation.getModel(), simulation.getCurrentTime()));
     }
 
     public void initialize() {
         gc = canvas.getGraphicsContext2D();
         simulation = new RestaurantCtrl();
         view = new RestaurantView();
+        simulation.initialize(2);
+        simulation.setArrivalRange(2, 7);
+        view.render(simulation.getModel(), simulation.getCurrentTime());
+        updateStats();
     }
 }
