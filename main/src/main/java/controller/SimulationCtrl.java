@@ -2,19 +2,15 @@ package controller;
 
 import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.Spinner;
-import javafx.scene.paint.Color;
 import javafx.scene.control.Slider;
-import model.*;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.AnchorPane;
+import model.ResultWriter;
 import view.RestaurantView;
 
 public class SimulationCtrl {
-    @FXML
-    private Canvas canvas;
     @FXML
     private Button startButton;
     @FXML
@@ -24,9 +20,22 @@ public class SimulationCtrl {
     @FXML
     private Slider simSpeed;
     @FXML
-    private label 
+    private TextField simLengthField;
+    @FXML
+    private TextField queuesField;
+    @FXML
+    private TextField orderSpeedField;
+    @FXML
+    private TextField maxArrivalField;
+    @FXML
+    private Label runningTimeLabel;
+    @FXML
+    private Label customersServedLabel;
+    @FXML
+    private Label avgTimeLabel;
+    @FXML
+    private AnchorPane centerPane;
 
-    private GraphicsContext gc;
     private RestaurantCtrl simulation;
     private AnimationTimer timer;
     private RestaurantView view;
@@ -36,6 +45,15 @@ public class SimulationCtrl {
     private int speedMs = 1000;
     private int simulationSpeed = 13;
     private long lastUpdate = 0;
+
+    @FXML
+    public void initialize() {
+        simulation = new RestaurantCtrl();
+        view = new RestaurantView();
+        simulation.initialize(2);
+        simulation.setArrivalRange(2, 7);
+        updateStats();
+    }
 
     @FXML
     public void handleStart() {
@@ -48,15 +66,14 @@ public class SimulationCtrl {
             @Override
             public void handle(long now) {
                 long requiredNanos = speedMs * 1000000;
-                if (now - lastUpdate <= requiredNanos) {
+                if (now - lastUpdate >= requiredNanos) {
                     if (simulation.getCurrentTime() < simDuration) {
                         long remaining = simDuration - simulation.getCurrentTime();
                         long step = Math.min(simulationSpeed, remaining);
                         simulation.advanceTime(step);
                         simulation.updateCustomers();
-
-                    }
-                    else {
+                        refreshDisplay();
+                    } else {
                         stopSimulation();
                         saveData();
                     }
@@ -67,9 +84,15 @@ public class SimulationCtrl {
         timer.start();
     }
 
-    private void saveData() {
-        ResultWriter.saveResults("results.csv", simulation.getModel().getCustomers(), simDuration,
-                simulation.getTotalServed(), simulation.getAvgResponseTime());
+    @FXML
+    public void handlePause() {
+        stopSimulation();
+    }
+
+    @FXML
+    public void handleTerminate() {
+        stopSimulation();
+        saveData();
     }
 
     private void stopSimulation() {
@@ -80,23 +103,18 @@ public class SimulationCtrl {
         running = false;
     }
 
-    @FXML
-    public void handleTerminate() {
-        stopSimulation();
-        saveData();
+    private void saveData() {
+        ResultWriter.saveResults("results.csv", simulation.getModel().getCustomers(), simDuration,
+                simulation.getTotalServed(), simulation.getAvgResponseTime());
+    }
+
+    private void refreshDisplay() {
+        runningTimeLabel.setText(String.valueOf(simulation.getCurrentTime()));
+        customersServedLabel.setText(String.valueOf(simulation.getTotalServed()));
+        avgTimeLabel.setText(String.format("%.1f", simulation.getAvgResponseTime()));
     }
 
     private void updateStats() {
-        statsLabel.setText(view.render(simulation.getModel(), simulation.getCurrentTime()));
-    }
-
-    public void initialize() {
-        gc = canvas.getGraphicsContext2D();
-        simulation = new RestaurantCtrl();
-        view = new RestaurantView();
-        simulation.initialize(2);
-        simulation.setArrivalRange(2, 7);
-        view.render(simulation.getModel(), simulation.getCurrentTime());
-        updateStats();
+        refreshDisplay();
     }
 }

@@ -1,31 +1,27 @@
 package app;
 
-import controller.RestaurantCtrl;
-import model.RestaurantModel;
+import javafx.application.Application;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
 import model.ResultWriter;
-import view.RestaurantView;
 
-public class RestaurantApp {
+public class RestaurantApp extends Application {
     private static int simDuration = 50;
     private static int speedMs = 1000;
     private static int simulationSpeed = 13;
+
+    @Override
+    public void start(Stage stage) {
+        ResultWriter.loadLastId("results.csv");
+        Parent loader = FXMLLoader.load(getClass().getResource("PRJFX.fxml"));
+        Scene scene = new Scene(loader);
+        stage.setTitle("Lotteria Restaurant Simulation");
+        stage.setScene(scene);
+        stage.show();
+    }
     public static void main(String[] args) {
-        ResultWriter.loadLastId("results.csv"); 
-        RestaurantView view = new RestaurantView();
-        RestaurantModel model = new RestaurantModel();
-        RestaurantCtrl controller = new RestaurantCtrl();
-        controller.initialize(2);
-        controller.setArrivalRange(2, 7);
-        while (controller.getCurrentTime() < simDuration) {
-            long remaining = simDuration - controller.getCurrentTime();
-            long step = Math.min(simulationSpeed, remaining);
-            controller.advanceTime(step);
-            try {
-                Thread.sleep(speedMs);
-            } catch (InterruptedException e) {
-                System.out.println("The thread was interrupted while sleeping!");
-            }
-        }
-        ResultWriter.saveResults("results.csv", controller.getModel().getCustomers(), simDuration, controller.getTotalServed(), controller.getAvgResponseTime());
+        launch(args);
     }
 }
