@@ -24,7 +24,7 @@ public class SimulationCtrl {
     @FXML
     private Slider simSpeed;
     @FXML
-    private 
+    private label 
 
     private GraphicsContext gc;
     private RestaurantCtrl simulation;
