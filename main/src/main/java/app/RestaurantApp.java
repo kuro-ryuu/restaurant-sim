@@ -13,7 +13,7 @@ public class RestaurantApp extends Application {
     private static int simulationSpeed = 13;
 
     @Override
-    public void start(Stage stage) {
+    public void start(Stage stage) throws Exception {
         ResultWriter.loadLastId("results.csv");
         Parent loader = FXMLLoader.load(getClass().getResource("PRJFX.fxml"));
         Scene scene = new Scene(loader);

@@ -8,6 +8,31 @@ public class RestaurantView {
     private Image cashier;
     private Image customer;
 
+    public RestaurantView() {
+        cashier = new Image("dog.jpg");
+        customer = new Image("customer.jpg");
+    }
+
+    public void drawCanvas(RestaurantModel model, GraphicsContext gc, double canvasWidth, double canvasHeight) {
+        gc.clearRect(0, 0, canvasWidth, canvasHeight);
+
+        for (Customer c : model.getCustomers()) {
+            if (c.isVisible()) {
+                // Scale up the model's internal coordinates to fit your canvas
+                double drawX = c.getX() * 15.0;
+                double drawY = c.getY() * 15.0;
+                
+                // Draw the customer image (sized 40x40)
+                gc.drawImage(customer, drawX, drawY, 40, 40);
+            }
+        }
+    }
+
+
+
+
+
+
     public void render(RestaurantModel model, long currentTime) {
         System.out.println("\n--- Restaurant Simulation State ---");
         System.out.printf("\n--- Clock: %d ---", currentTime);
