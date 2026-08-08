@@ -37,14 +37,6 @@ public class SimulationCtrl {
     @FXML
     private Label avgTimeLabel;
     @FXML
-    private TextField queues;
-    @FXML
-    private TextField simLength;
-    @FXML
-    private TextField cashierSpeed;
-    @FXML 
-    private TextField maximumCusArrivalInterval;
-    @FXML
     private AnchorPane centerPane;
     @FXML
     private Canvas canvas;
@@ -77,16 +69,16 @@ public class SimulationCtrl {
         }
 
         try {
-            int queueCount = Integer.parseInt(queues.getText());
+            int queueCount = Integer.parseInt(queuesField.getText());
             if (queueCount > 4) {
                 queueCount = 4;
             }
             if (queueCount < 1) {
                 queueCount = 1;
             }
-            simDuration = Integer.parseInt(simLength.getText());
-            simulationSpeed = Integer.parseInt(cashierSpeed.getText());
-            long maxArrival = Long.parseLong(maximumCusArrivalInterval.getText());
+            simDuration = Integer.parseInt(simLengthField.getText());
+            simulationSpeed = Integer.parseInt(orderSpeedField.getText());
+            long maxArrival = Long.parseLong(maxArrivalField.getText());
 
             simulation.initialize(queueCount);
             simulation.setArrivalRange(3, maxArrival);
