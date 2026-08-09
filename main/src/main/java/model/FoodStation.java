@@ -11,7 +11,6 @@ public class FoodStation {
     private long totalBusyTime;
     private long busyStartTime;
     private StationType stationType;
-    private long preparationTime;
     private KitchenTask currentTask;
 
     public FoodStation(StationType stationType) {
