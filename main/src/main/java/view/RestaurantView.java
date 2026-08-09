@@ -29,6 +29,20 @@ public class RestaurantView {
             gc.fillText("Queue: " + cashier.getQueue().size(), textX, textY + 15);
             idx++;
         }
+        int stationIdx = 0;
+        for (FoodStation station : model.getFoodStations()) {
+            double textX = 560; 
+            double textY = 10 + (stationIdx * 130);
+            gc.setFill(Color.rgb(255, 255, 255, 0.8));
+            gc.fillRect(textX - 5, textY - 15, 100, 35);
+            gc.setFill(Color.BLACK);
+            String name = station.getStationType().name().charAt(0) + station.getStationType().name().substring(1).toLowerCase();
+            gc.fillText(name + ": " + (station.isBusy() ? "Cooking" : "Free"), textX, textY);
+            gc.fillText("Tasks: " + station.getQueue().size(), textX, textY + 15);
+            stationIdx++;
+        }
+
+
         for (Customer c : model.getCustomers()) {
             if (c.isVisible()) {
                 double drawX = c.getX();
