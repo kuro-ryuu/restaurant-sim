@@ -167,8 +167,8 @@
                               <!-- Added flush, printlog -->
                               <HBox alignment="CENTER" prefHeight="40.0" prefWidth="200.0">
                                  <children>
-                                    <Button alignment="CENTER" mnemonicParsing="false" prefHeight="25.0" prefWidth="84.0" text="Print log" />
-                                    <Button alignment="CENTER" layoutX="68.0" layoutY="18.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="84.0" text="Flush status">
+                                    <Button fx:id="logDisplay" alignment="CENTER" mnemonicParsing="false" onAction="#logDisplay" prefHeight="25.0" prefWidth="84.0" text="Print log" />
+                                    <Button fx:id="flushLog" alignment="CENTER" layoutX="68.0" layoutY="18.0" mnemonicParsing="false" onAction="#flushLog" prefHeight="25.0" prefWidth="84.0" text="Flush status">
                                        <HBox.margin>
                                           <Insets left="10.0" />
                                        </HBox.margin>
