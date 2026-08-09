@@ -54,21 +54,26 @@ public class Customer {
         this.visible = true;
     }
 
-    public void updatePosition(double multiplier) {
+    public void updatePosition(int multiplier) {
         if (!moving) {
             return;
         }
         double dx = destinationX - getX();
         double dy = destinationY - getY();
         double distance = Math.sqrt(Math.pow(dx, 2) + Math.pow(dy, 2));
-        if (distance <= speed) {
+        double currentSpeed = speed * multiplier;
+        if (distance <= currentSpeed) {
             this.moving = false;
             this.visible = false;
             setPosition(destinationX, destinationY);
+            if (this.state == CustomerState.SERVED) {
+                this.visible = false;
+            }
         }
         else {
-            double newX = getX() + speed * multiplier;
-            double newY = getY() + speed * multiplier;
+            double ratio = currentSpeed / distance;
+            double newX = getX() + dx * ratio;
+            double newY = getY() + dy * ratio;
             setPosition(newX, newY);
         }
     }

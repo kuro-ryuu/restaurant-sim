@@ -8,7 +8,7 @@ import java.util.Optional;
 public class RestaurantCtrl {
     private final RestaurantModel model;
     private long currentTime;
-    private static final long CASHIER_SERVICE_TIME = 5;
+    private long cashierServiceTime = 5;
     private long minTime;
     private long maxTime;
     private long nextArrivalTime;
@@ -17,8 +17,8 @@ public class RestaurantCtrl {
     private int totalServed = 0;
     private long totalResponseTime = 0;
 
-    double cashierX = 2;
-    double cashierY = 8;
+    double cashierX = 50;
+    double cashierY = 80;
 
     public RestaurantCtrl() {
         this.model = new RestaurantModel();;
@@ -33,6 +33,12 @@ public class RestaurantCtrl {
         scheduleNextArrival();
         totalServed = 0;
         totalResponseTime = 0;
+    }
+
+    public void setCashierServiceTime(long time) {
+        if (time > 0) {
+            this.cashierServiceTime = time;
+        }
     }
 
     public void scheduleNextArrival() {
@@ -105,7 +111,7 @@ public class RestaurantCtrl {
     private void completeCashierServices() {
         for (Cashier cashier : model.getOrderingCounters()) {
             if (cashier.isBusy() && cashier.getCurrentCustomer() != null) {
-                if (currentTime - cashier.getBusyStartTime() >= CASHIER_SERVICE_TIME) {
+                if (currentTime - cashier.getBusyStartTime() >= cashierServiceTime) {
                     Customer customer = cashier.getCurrentCustomer();
                     cashier.endService(currentTime);
                     if (customer.getOrder() != null) {
@@ -185,18 +191,15 @@ public class RestaurantCtrl {
 
     private void setCustomerTarget(Customer customer) {
         switch (customer.getState()) {
-            case ARRIVING, WAITING_IN_CASHIER_QUEUE -> {
+            case ARRIVING, WAITING_IN_CASHIER_QUEUE, BEING_SERVED -> {
                 int idx = findCashierIndex(customer);
                 customer.setTarget(cashierX + (idx * 120), cashierY);
             }
-            case BEING_SERVED -> {
-                customer.setTarget(200, 400);
-            }
             case WAITING_FOR_FOOD -> {
-                customer.setTarget(200, 400);
+                customer.setTarget(300, 348);
             }
             case SERVED -> {
-                customer.setTarget(400, 200);
+                customer.setTarget(47, 348);
             }
         }
     }
@@ -205,6 +208,13 @@ public class RestaurantCtrl {
         int index = 0;
         for (Cashier cashier : model.getOrderingCounters()) {
             if (cashier.getCurrentCustomer() == customer) {
+                return index;
+            }
+            index++;
+        }
+        index = 0;
+        for (Cashier cashier : model.getOrderingCounters()) {
+            if (cashier.getQueue().contains(customer)) {
                 return index;
             }
             index++;

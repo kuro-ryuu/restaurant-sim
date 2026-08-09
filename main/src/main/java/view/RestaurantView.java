@@ -17,8 +17,8 @@ public class RestaurantView {
         gc.clearRect(0, 0, canvasWidth, canvasHeight);
         for (Customer c : model.getCustomers()) {
             if (c.isVisible()) {
-                double drawX = c.getX() * 15.0;
-                double drawY = c.getY() * 15.0;
+                double drawX = c.getX();
+                double drawY = c.getY();
                 gc.drawImage(customer, drawX, drawY, 40, 40);
             }
         }

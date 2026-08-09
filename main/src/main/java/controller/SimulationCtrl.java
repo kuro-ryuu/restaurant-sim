@@ -4,6 +4,8 @@ import javafx.animation.AnimationTimer;
 import javafx.fxml.FXML;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
@@ -47,8 +49,7 @@ public class SimulationCtrl {
     private boolean running = false;
 
     private int simDuration = 50;
-    private int speedMs = 1000;
-    private int simulationSpeed = 1;
+    private int orderSpeed = 1;
     private long lastUpdate = 0;
 
     private GraphicsContext gc;
@@ -60,6 +61,15 @@ public class SimulationCtrl {
         simulation.initialize(2);
         simulation.setArrivalRange(3, 7);
         updateStats();
+        if (canvas == null && centerPane != null) {
+            canvas = new Canvas(650, 410);
+            canvas.setLayoutX(0);
+            canvas.setLayoutY(0);
+            centerPane.getChildren().add(canvas);
+        }
+
+        gc = canvas.getGraphicsContext2D();
+        view.drawCanvas(simulation.getModel(), gc, canvas.getWidth(), canvas.getHeight());
     }
 
     @FXML
@@ -67,9 +77,10 @@ public class SimulationCtrl {
         if (running) {
             return;
         }
-
+        int queueCount = 2;
+        long orderSpeed = 5;
         try {
-            int queueCount = Integer.parseInt(queuesField.getText());
+            queueCount = Integer.parseInt(queuesField.getText());
             if (queueCount > 4) {
                 queueCount = 4;
             }
@@ -77,15 +88,16 @@ public class SimulationCtrl {
                 queueCount = 1;
             }
             simDuration = Integer.parseInt(simLengthField.getText());
-            simulationSpeed = Integer.parseInt(orderSpeedField.getText());
+            orderSpeed = Integer.parseInt(orderSpeedField.getText());
             long maxArrival = Long.parseLong(maxArrivalField.getText());
 
             simulation.initialize(queueCount);
             simulation.setArrivalRange(3, maxArrival);
-        }
-        catch (NumberFormatException e) {
+            simulation.setCashierServiceTime(orderSpeed);
+        } catch (NumberFormatException e) {
             simulation.initialize(2);
             simulation.setArrivalRange(2, 7);
+            simulation.setCashierServiceTime(5);
         }
         running = true;
         lastUpdate = System.nanoTime();
@@ -94,11 +106,12 @@ public class SimulationCtrl {
             public void handle(long now) {
                 simulationSpeed();
                 view.drawCanvas(simulation.getModel(), gc, canvas.getWidth(), canvas.getHeight());
-                long requiredNanos = speedMs * 1000000;
+                double delayMs = 1000 / simSpeed.getValue();
+                long requiredNanos = (long) delayMs * 1000000;
                 if (now - lastUpdate >= requiredNanos) {
                     if (simulation.getCurrentTime() < simDuration) {
                         long remaining = simDuration - simulation.getCurrentTime();
-                        long step = Math.min(simulationSpeed * (long) simSpeed.getValue(), remaining);
+                        long step = Math.min((long) simSpeed.getValue(), remaining);
                         simulation.advanceTime(step);
                         simulationSpeed();
                         refreshDisplay();
@@ -115,7 +128,28 @@ public class SimulationCtrl {
 
     @FXML
     public void handlePause() {
-        stopSimulation();
+        if (running) {
+            if (timer != null) {
+                timer.stop();
+            }
+            running = false;
+            pauseButton.setText("Continue");
+        } else {
+            if (simulation.getCurrentTime() < simDuration) {
+                if (timer != null) {
+                    running = true;
+                    pauseButton.setText("Pause");
+                    lastUpdate = System.nanoTime();
+                    timer.start();
+                } else {
+                    Alert alert = new Alert(AlertType.ERROR);
+                    alert.setTitle("Error Message");
+                    alert.setHeaderText("Cannot resume the simulation");
+                    alert.setContentText("The simulation was already terminated!");
+                    alert.showAndWait();
+                }
+            }
+        }
     }
 
     @FXML
@@ -130,6 +164,7 @@ public class SimulationCtrl {
             timer = null;
         }
         running = false;
+        pauseButton.setText("Pause");
     }
 
     private void saveData() {
@@ -148,7 +183,7 @@ public class SimulationCtrl {
     }
 
     public void simulationSpeed() {
-        double speed = simSpeed.getValue();
+        int speed = (int) simSpeed.getValue();
         for (Customer c : simulation.getModel().getCustomers()) {
             c.updatePosition(speed);
         }
