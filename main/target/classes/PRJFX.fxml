@@ -164,6 +164,7 @@
                                     </Label>
                                  </children>
                               </HBox>
+                              <!-- Added flush, printlog -->
                               <HBox alignment="CENTER" prefHeight="40.0" prefWidth="200.0">
                                  <children>
                                     <Button alignment="CENTER" mnemonicParsing="false" prefHeight="25.0" prefWidth="84.0" text="Print log" />
