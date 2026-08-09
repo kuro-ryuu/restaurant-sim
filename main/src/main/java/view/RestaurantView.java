@@ -5,6 +5,7 @@ import javafx.scene.image.Image;
 import javafx.scene.paint.Color;
 import javafx.scene.canvas.GraphicsContext;
 
+
 public class RestaurantView {
     private Image cashier;
     private Image customer;

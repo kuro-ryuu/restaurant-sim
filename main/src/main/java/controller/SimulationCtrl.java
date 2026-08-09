@@ -9,12 +9,21 @@ import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.Slider;
+import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import model.Customer;
 import model.CustomerState;
 import model.ResultWriter;
 import view.RestaurantView;
+import javafx.stage.Stage;
+import javafx.scene.Scene;
+import javafx.scene.control.TextArea;
+import javafx.scene.layout.VBox;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.File;
+import java.io.IOException;
 
 public class SimulationCtrl {
     @FXML
@@ -192,5 +201,42 @@ public class SimulationCtrl {
                 c.setTarget(47, 348);
             }
         }
+    }
+
+    @FXML
+    public void flushLog() {
+        ResultWriter.clearResults("results.csv");
+        Alert alert = new Alert(AlertType.INFORMATION);
+        alert.setTitle("Log Cleared");
+        alert.setHeaderText(null);
+        alert.setContentText("The results.csv file has been cleared!");
+        alert.showAndWait();
+    }
+
+    @FXML
+    public void logDisplay() {
+        TextArea textArea = new TextArea();
+        Stage logStage = new Stage();
+        textArea.setEditable(false);
+        textArea.setPrefSize(600, 400);
+        File file = new File("results.csv");
+        if (file.exists()) {
+            try (BufferedReader reader = new BufferedReader(new FileReader(file))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    textArea.appendText(line + "\n");
+                }
+            } 
+            catch (IOException e) {
+                textArea.setText("Error reading the results file:\n" + e.getMessage());
+            }
+        }
+        else {
+            textArea.setText("No results file found yet. Run a simulation first!");
+        }
+        VBox vbox = new VBox(textArea);
+        Scene scene = new Scene(vbox);
+        logStage.setScene(scene);
+        logStage.show();
     }
 }
