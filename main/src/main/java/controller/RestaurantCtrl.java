@@ -149,7 +149,7 @@ public class RestaurantCtrl {
                     if (order.isComplete()) {
                         order.setState(OrderState.READY);
                         Customer c = order.getCustomer();
-                        c.setState(CustomerState.SERVED);
+                        c.setState(CustomerState.PICKING_UP_FOOD);
                         c.setDepartureTime(currentTime);
                         setCustomerTarget(c);
                         totalServed++;
@@ -198,8 +198,11 @@ public class RestaurantCtrl {
             case WAITING_FOR_FOOD -> {
                 customer.setTarget(300, 348);
             }
+            case PICKING_UP_FOOD -> {
+                customer.setTarget(550, 200);
+            }
             case SERVED -> {
-                customer.setTarget(47, 348);
+                
             }
         }
     }

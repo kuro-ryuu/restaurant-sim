@@ -12,6 +12,7 @@ import javafx.scene.control.Slider;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.AnchorPane;
 import model.Customer;
+import model.CustomerState;
 import model.ResultWriter;
 import view.RestaurantView;
 
@@ -186,6 +187,10 @@ public class SimulationCtrl {
         int speed = (int) simSpeed.getValue();
         for (Customer c : simulation.getModel().getCustomers()) {
             c.updatePosition(speed);
+            if (!c.isMoving() && c.getState() == CustomerState.PICKING_UP_FOOD) {
+                c.setState(CustomerState.SERVED);
+                c.setTarget(47, 348);
+            }
         }
     }
 }

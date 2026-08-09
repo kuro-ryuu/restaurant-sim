@@ -22,6 +22,10 @@ public class Customer {
         this.arrivalTime = arrivalTime;
     }
 
+    public boolean isMoving() {
+        return moving;
+    }
+
     public static void resetCounter() {
         idCounter = 1;
     }
