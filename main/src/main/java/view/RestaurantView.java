@@ -2,6 +2,7 @@ package view;
 
 import model.*;
 import javafx.scene.image.Image;
+import javafx.scene.paint.Color;
 import javafx.scene.canvas.GraphicsContext;
 
 public class RestaurantView {
@@ -15,6 +16,18 @@ public class RestaurantView {
 
     public void drawCanvas(RestaurantModel model, GraphicsContext gc, double canvasWidth, double canvasHeight) {
         gc.clearRect(0, 0, canvasWidth, canvasHeight);
+        int idx = 0;
+        for (Cashier cashier : model.getOrderingCounters()) {
+            double textX = 70 + (idx * 120); 
+            double textY = 10;
+            
+            gc.setFill(Color.rgb(255, 255, 255, 0.8));
+            gc.fillRect(textX - 5, textY - 15, 80, 35);
+            gc.setFill(Color.BLACK);
+            gc.fillText(cashier.isBusy() ? "Status: Busy" : "Status: Free", textX, textY);
+            gc.fillText("Queue: " + cashier.getQueue().size(), textX, textY + 15);
+            idx++;
+        }
         for (Customer c : model.getCustomers()) {
             if (c.isVisible()) {
                 double drawX = c.getX();
