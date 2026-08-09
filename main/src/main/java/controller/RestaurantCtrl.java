@@ -114,6 +114,7 @@ public class RestaurantCtrl {
                 if (currentTime - cashier.getBusyStartTime() >= cashierServiceTime) {
                     Customer customer = cashier.getCurrentCustomer();
                     cashier.endService(currentTime);
+                    customer.setCashierServiceEndTime(currentTime);
                     if (customer.getOrder() != null) {
                         customer.getOrder().setState(OrderState.PREPARING);
                         customer.setState(CustomerState.WAITING_FOR_FOOD);
@@ -150,6 +151,7 @@ public class RestaurantCtrl {
                         order.setState(OrderState.READY);
                         Customer c = order.getCustomer();
                         c.setState(CustomerState.PICKING_UP_FOOD);
+                        c.setFoodReadyTime(currentTime);
                         c.setDepartureTime(currentTime);
                         setCustomerTarget(c);
                         totalServed++;

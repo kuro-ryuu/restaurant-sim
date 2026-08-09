@@ -178,7 +178,7 @@ public class SimulationCtrl {
     }
 
     private void saveData() {
-        ResultWriter.saveResults("results.csv", simulation.getModel().getCustomers(), simDuration,
+        ResultWriter.saveResults("results.csv", simulation.getModel(), simDuration,
                 simulation.getTotalServed(), simulation.getAvgResponseTime());
     }
 

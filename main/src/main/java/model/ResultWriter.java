@@ -30,24 +30,47 @@ public class ResultWriter {
         }
     }
 
-    public static void saveResults(String filename, List<Customer> customers, long simDuration, int totalServed, double avgResponseTime) {
+    public static void saveResults(String filename, RestaurantModel model, long simDuration, int totalServed, double avgResponseTime) {
+        double throughput = simDuration > 0 ? (double) totalServed / simDuration : 0;
         simulationId++;
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(filename, true))) {
             writer.write("\nSimulation " + simulationId + "\n");
-            writer.write("\nid, arrival, departure, responseTime, state\n");
-            for (Customer c : customers) {
+            writer.write("id, arrival, cashierQueueTime, cashierServiceTime, kitchenWaitTime, departure, totalResponseTime, state\n");
+            for (Customer c : model.getCustomers()) {
                 if (c.getDepartureTime() > 0) {
-                    long response = c.getDepartureTime() - c.getArrivalTime();
-                    writer.write(c.getId() + ", " + c.getArrivalTime() + ", " + c.getDepartureTime() + ", " + response + ", " + c.getState() + "\n");
+                    long cashierQueueTime = c.getCashierServiceStartTime() - c.getArrivalTime();
+                    long cashierServiceTime = c.getCashierServiceEndTime() - c.getCashierServiceStartTime();
+                    long kitchenWaitTime = c.getFoodReadyTime() - c.getCashierServiceEndTime();
+                    long totalResponseTime = c.getDepartureTime() - c.getArrivalTime();
+                    writer.write(c.getId() + ", " + c.getArrivalTime() + ", " + cashierQueueTime + ", " + cashierServiceTime + ", " + kitchenWaitTime + ", " + c.getDepartureTime() + ", " + totalResponseTime + ", " + c.getState() + "\n");
                 }
                 else {
-                writer.write(c.getId() + ", " + c.getArrivalTime() + ", N/A" + ", N/A, " + c.getState() + "\n");
+                    long cashierQueueTime = c.getCashierServiceStartTime() > 0 ? c.getCashierServiceStartTime() - c.getArrivalTime() : 0;
+                    long cashierServiceTime = c.getCashierServiceEndTime() > 0 ? c.getCashierServiceEndTime() - c.getCashierServiceStartTime() : 0;
+                    writer.write(c.getId() + ", " + c.getArrivalTime() + ", " + cashierQueueTime + ", " + cashierServiceTime + ", N/A, N/A, N/A, " + c.getState() + "\n");
                 }
             }
             writer.write("\nSummary\n");
             writer.write("Duration, " + simDuration + "\n");
             writer.write("Total Served, " + totalServed + "\n");
             writer.write("Avg Response Time, " + String.format("%.2f", avgResponseTime) + "\n");
+            writer.write("Throughput (customer/tick), " + String.format("%.2f", throughput) + "\n");
+            writer.write("\nCashier Utilization\n");
+            for (Cashier cashier : model.getOrderingCounters()) {
+                double util = 0;
+                if (simDuration > 0) {
+                    util = (double) cashier.getTotalBusyTime() / simDuration * 100;
+                }
+                writer.write("Cashier " + cashier.getId() + ", " + String.format("%.2f%%", util) + "\n");
+            }
+            writer.write("\nKitchen Station Utilization\n");
+            for (FoodStation station : model.getFoodStations()) {
+                double util = 0;
+                if (simDuration > 0) {
+                    util = (double) station.getTotalBusyTime() / simDuration * 100;
+                }
+                writer.write(station.getStationType() + " Station, " + String.format("%.2f%%", util) + "\n");
+            }
         }
         catch (IOException e) {
             e.printStackTrace();

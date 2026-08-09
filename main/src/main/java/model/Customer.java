@@ -15,6 +15,9 @@ public class Customer {
     private double destinationY;
     private double speed = 3;
     private boolean visible = true;
+    private long cashierServiceEndTime;
+    private long foodReadyTime;    
+    
 
     public Customer(long arrivalTime) {
         this.id = idCounter++;
@@ -120,6 +123,22 @@ public class Customer {
 
     public void setDepartureTime(long departureTime) {
         this.departureTime = departureTime;
+    }
+
+    public void setCashierServiceEndTime(long time) {
+        this.cashierServiceEndTime = time;
+    }
+
+    public long getCashierServiceEndTime() {
+        return cashierServiceEndTime;
+    }
+
+    public void setFoodReadyTime(long time) {
+        this.foodReadyTime = time;
+    }
+
+    public long getFoodReadyTime() {
+        return foodReadyTime;
     }
 
     @Override

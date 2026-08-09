@@ -12,6 +12,7 @@ public class Cashier {
     private long totalBusyTime;
     private long busyStartTime;
 
+
     public Cashier() {
         this.id = idCounter++;
         this.busy = false;
