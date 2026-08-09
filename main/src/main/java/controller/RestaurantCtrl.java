@@ -190,10 +190,13 @@ public class RestaurantCtrl {
                 customer.setTarget(cashierX + (idx * 120), cashierY);
             }
             case BEING_SERVED -> {
-
+                customer.setTarget(200, 400);
             }
             case WAITING_FOR_FOOD -> {
-
+                customer.setTarget(200, 400);
+            }
+            case SERVED -> {
+                customer.setTarget(400, 200);
             }
         }
     }
