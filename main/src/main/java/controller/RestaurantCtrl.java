@@ -139,7 +139,7 @@ public class RestaurantCtrl {
     }
 
     private void completeStationTasks() {
-        for (FoodStation station : model.getFoodStations()) {
+        for (FoodStation station: model.getFoodStations()) {
             if (station.isBusy() && station.getCurrentTask() != null) {
                 KitchenTask task = station.getCurrentTask();
                 MenuItem item = task.getItem();
