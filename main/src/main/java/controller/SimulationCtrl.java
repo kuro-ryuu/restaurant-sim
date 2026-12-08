@@ -88,7 +88,7 @@ public class SimulationCtrl {
             return;
         }
         int queueCount = 2;
-        long orderSpeed = 5;
+        orderSpeed = 5;
         try {
             queueCount = Integer.parseInt(queuesField.getText());
             if (queueCount > 4) {
