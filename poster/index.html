@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Restaurant Queue & Kitchen Simulation</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="poster">
+      <div class="snow snow-a"></div>
+      <div class="snow snow-b"></div>
+
+      <header class="hero">
+        <div class="holly holly-left" aria-hidden="true">
+          <span></span><span></span><i></i><i></i>
+        </div>
+        <div class="hero-copy">
+          <p class="eyebrow"><span>☃</span> CHRISTMAS PROJECT PRESENTATION <span>☃</span></p>
+          <h1>Restaurant Queue <em>&amp;</em> Kitchen Simulation</h1>
+          <p class="subtitle">
+            A JavaFX model for understanding restaurant flow, wait times,
+            and resource utilization
+          </p>
+        </div>
+        <div class="holly holly-right" aria-hidden="true">
+          <span></span><span></span><i></i><i></i>
+        </div>
+      </header>
+
+      <section class="main-grid">
+        <article class="left-column">
+          <section class="panel objective-panel">
+            <div class="section-heading">
+              <span class="heading-icon">🎯</span>
+              <h2>Project Goal</h2>
+            </div>
+            <p>
+              Visualize a quick-service restaurant and test how
+              <strong>arrival rates, cashier capacity, and kitchen speed</strong>
+              affect customer experience.
+            </p>
+          </section>
+
+          <section class="panel flow-panel">
+            <div class="section-heading">
+              <span class="heading-icon">🧭</span>
+              <h2>Customer Journey</h2>
+            </div>
+            <ol class="journey">
+              <li>
+                <span class="step-number">1</span>
+                <div><strong>Arrive</strong><small>Random interval</small></div>
+              </li>
+              <li>
+                <span class="step-number">2</span>
+                <div><strong>Join Queue</strong><small>Shortest cashier</small></div>
+              </li>
+              <li>
+                <span class="step-number">3</span>
+                <div><strong>Place Order</strong><small>1–3 items</small></div>
+              </li>
+              <li>
+                <span class="step-number">4</span>
+                <div><strong>Wait &amp; Prepare</strong><small>Kitchen tasks</small></div>
+              </li>
+              <li>
+                <span class="step-number">5</span>
+                <div><strong>Pick Up</strong><small>Leave when ready</small></div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="panel menu-panel">
+            <div class="section-heading">
+              <span class="heading-icon">🍽️</span>
+              <h2>Menu &amp; Stations</h2>
+            </div>
+            <div class="menu-list">
+              <div class="menu-item">
+                <span class="food-icon chicken">🍗</span>
+                <strong>Chicken</strong>
+                <span class="time">5 ticks</span>
+              </div>
+              <div class="menu-item">
+                <span class="food-icon rice">🍚</span>
+                <strong>Rice</strong>
+                <span class="time">6 ticks</span>
+              </div>
+              <div class="menu-item">
+                <span class="food-icon fries">🍟</span>
+                <strong>Fries</strong>
+                <span class="time">3 ticks</span>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <article class="center-column">
+          <section class="simulation-card">
+            <div class="window-bar">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+              <b>LOTTERIA • LIVE SIMULATION</b>
+            </div>
+            <div class="restaurant-floor">
+              <div class="santa-lights" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+
+              <div class="cashiers">
+                <div class="cashier">
+                  <span class="status free">FREE</span>
+                  <div class="counter">▦</div>
+                  <div class="dog">🐕</div>
+                </div>
+                <div class="cashier">
+                  <span class="status busy">BUSY</span>
+                  <div class="counter">▦</div>
+                  <div class="dog">🐕</div>
+                </div>
+                <div class="cashier">
+                  <span class="status free">FREE</span>
+                  <div class="counter">▦</div>
+                  <div class="dog">🐕</div>
+                </div>
+              </div>
+
+              <div class="customer-lane">
+                <span class="person p1">🧑</span>
+                <span class="person p2">👩</span>
+                <span class="person p3">🧔</span>
+                <div class="door">WAIT ZONE</div>
+              </div>
+
+              <div class="kitchen">
+                <div class="station">
+                  <span>Chicken</span>
+                  <b>5</b>
+                  <small>COOKING</small>
+                </div>
+                <div class="station">
+                  <span>Rice</span>
+                  <b>6</b>
+                  <small>READY</small>
+                </div>
+                <div class="station">
+                  <span>Fries</span>
+                  <b>3</b>
+                  <small>QUEUE: 2</small>
+                </div>
+              </div>
+
+              <div class="pickup"><b>PICKUP</b><span>🎁</span></div>
+            </div>
+            <div class="control-strip">
+              <span class="control start">▶ START</span>
+              <span class="control">Ⅱ PAUSE</span>
+              <span class="control">■ TERMINATE</span>
+              <span class="speed">SPEED <i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </section>
+
+          <section class="panel architecture-panel">
+            <div class="section-heading">
+              <span class="heading-icon">🏗️</span>
+              <h2>System Architecture</h2>
+            </div>
+            <div class="architecture">
+              <div class="layer model">
+                <span>MODEL</span>
+                <small>Customers • Orders • Stations</small>
+              </div>
+              <div class="arrow">⇄</div>
+              <div class="layer controller">
+                <span>CONTROLLER</span>
+                <small>Clock • Queues • Tasks</small>
+              </div>
+              <div class="arrow">⇄</div>
+              <div class="layer view">
+                <span>VIEW</span>
+                <small>JavaFX • Canvas • FXML</small>
+              </div>
+            </div>
+          </section>
+        </article>
+
+        <article class="right-column">
+          <section class="panel features-panel">
+            <div class="section-heading">
+              <span class="heading-icon">⚙️</span>
+              <h2>Configurable Controls</h2>
+            </div>
+            <div class="controls-grid">
+              <div><span>⏱</span><strong>Duration</strong><small>Simulation ticks</small></div>
+              <div><span>🧾</span><strong>Cashiers</strong><small>1–4 counters</small></div>
+              <div><span>⚡</span><strong>Service Speed</strong><small>Processing time</small></div>
+              <div><span>🚶</span><strong>Arrival Interval</strong><small>Customer rate</small></div>
+            </div>
+          </section>
+
+          <section class="panel metrics-panel">
+            <div class="section-heading">
+              <span class="heading-icon">📊</span>
+              <h2>What We Measure</h2>
+            </div>
+            <div class="metric-grid">
+              <div class="metric"><strong>26</strong><span>Served</span></div>
+              <div class="metric"><strong>18.4</strong><span>Avg. response</span></div>
+              <div class="metric"><strong>52%</strong><span>Utilization</span></div>
+              <div class="metric"><strong>0.38</strong><span>Throughput/tick</span></div>
+            </div>
+            <p class="metric-note">Values shown as example metrics</p>
+          </section>
+
+          <section class="panel results-panel">
+            <div class="section-heading">
+              <span class="heading-icon">📈</span>
+              <h2>Results Exported</h2>
+            </div>
+            <ul class="checklist">
+              <li>Customer arrival &amp; departure</li>
+              <li>Cashier queue time</li>
+              <li>Kitchen waiting time</li>
+              <li>Response time &amp; throughput</li>
+              <li>Cashier &amp; station utilization</li>
+            </ul>
+            <div class="csv-badge">CSV <span>results.csv</span></div>
+          </section>
+
+          <section class="panel tech-panel">
+            <div class="section-heading">
+              <span class="heading-icon">💻</span>
+              <h2>Built With</h2>
+            </div>
+            <div class="tech-tags">
+              <span>Java 17</span>
+              <span>JavaFX 20</span>
+              <span>Maven</span>
+              <span>FXML</span>
+            </div>
+          </section>
+        </article>
+      </section>
+
+      <footer>
+        <div class="footer-rule"></div>
+        <p><span>✦</span> <strong>MODEL THE FLOW.</strong> <strong>MEASURE THE WAIT.</strong> <strong>IMPROVE THE EXPERIENCE.</strong> <span>✦</span></p>
+      </footer>
+    </main>
+  </body>
+</html>
